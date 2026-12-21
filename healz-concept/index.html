@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Healz — landing concept by Nastia Larkina (not affiliated)</title>
+<meta name="description" content="An independent product concept for an AI cancer companion landing page. Not affiliated with HealzAI Inc.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#231c21; --ink-2:#4a4248; --muted:#7d747a;
+    --bg:#fcf7f5; --paper:#ffffff; --line:#efe6e3;
+    --teal:#2b2229; --teal-2:#43363f; --teal-soft:#fbe6ed;
+    --coral:#cf7c98; --coral-soft:#fbe6ed;
+    --rose:#cf7c98; --lime:#d6f24c; --card:#f8f5f3;
+    --gold:#eef8c4; --note:#fff6cf; --note-line:#e8cf6a;
+    --r:20px; --shadow:0 1px 2px rgba(35,28,33,.04),0 6px 20px rgba(35,28,33,.05);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:700;line-height:1.12;margin:0 0 .5em;letter-spacing:-.025em}
+  h1{font-size:clamp(2.1rem,4.6vw,3.2rem)}
+  h2{font-size:clamp(1.8rem,3.4vw,2.5rem)}
+  h3{font-size:1.25rem}
+  p{margin:0 0 1em}
+  a{color:var(--teal)}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:.5em;border:0;border-radius:12px;padding:.85em 1.35em;font:600 1rem Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;transition:transform .12s,background .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--teal);color:#fff}
+  .btn-primary:hover{background:var(--teal-2)}
+  .btn-ghost{background:transparent;color:var(--teal);box-shadow:inset 0 0 0 1.5px var(--teal)}
+  .eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--rose);margin-bottom:.8em}
+  .lead{font-size:1.15rem;color:var(--ink-2);max-width:40em}
+  section{padding:88px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+  .pill{display:inline-block;font-size:.75rem;font-weight:600;padding:.25em .7em;border-radius:999px;background:var(--teal-soft);color:var(--teal)}
+  .pill.soon{background:var(--lime);color:#2b2229}
+
+  /* concept banner */
+  .concept{background:var(--ink);color:#f1ece3;font-size:.88rem}
+  .concept .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+  .concept b{color:#fff}
+  .concept button{background:var(--lime);color:var(--ink);border:0;border-radius:999px;padding:.4em 1em;font:600 .82rem Inter,sans-serif;cursor:pointer}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .wordmark{font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:1.4rem;color:var(--ink);text-decoration:none}
+  .wordmark small{font-family:Inter,sans-serif;font-size:.7rem;font-weight:600;color:var(--muted);margin-left:.4em;letter-spacing:.06em;text-transform:uppercase}
+  nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+  nav ul a{color:var(--ink-2);text-decoration:none;font-size:.95rem;font-weight:500}
+  nav .btn{padding:.6em 1.1em;font-size:.92rem}
+
+  /* hero */
+  .hero{padding:64px 0 60px;background:linear-gradient(180deg,#fde8ee 0%,#f8d9e3 100%)}
+  .hero .upload{border-color:#efc2d1;background:rgba(255,255,255,.75)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px 56px;align-items:start}
+  .who{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 8px}
+  .who button{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:.55em 1em;font:500 .95rem Inter,sans-serif;color:var(--ink-2);cursor:pointer}
+  .who button[aria-pressed="true"]{border-color:var(--teal);background:var(--teal);color:#fff;font-weight:600}
+  .who-label{font-size:1.3rem;font-weight:700;letter-spacing:-.015em;color:var(--ink);margin-top:24px;padding-top:24px;border-top:1px solid rgba(35,28,33,.15)}
+  .sit{padding:54px 0 0}
+  #memory{padding-top:76px}
+  .sit h2{margin-bottom:.6em}
+  .sit .who{margin:0 0 20px}
+  .sit-panel{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;padding:32px;background:#fff}
+  .sit-panel h3{font-size:1.5rem;margin-bottom:.4em}
+  .sit-panel p{color:var(--ink-2);margin-bottom:1.4em}
+  .sit-points{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .sit-points li{position:relative;padding-left:30px;color:var(--ink-2)}
+  .sit-points li b{display:block;color:var(--ink)}
+  .sit-points li::before{content:"✓";position:absolute;left:2px;top:0;color:var(--rose);font-weight:700}
+  .ctx{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;background:var(--teal-soft);color:var(--ink);border-radius:999px;padding:.3em .5em .3em .8em;font-size:.82rem;font-weight:600}
+  .ctx[hidden]{display:none}
+  .ctx button{border:0;background:transparent;cursor:pointer;font-size:1rem;line-height:1;color:var(--muted)}
+  @media (max-width:900px){.sit-panel{grid-template-columns:1fr;gap:20px}}
+  .hero-points{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:10px;font-size:1.15rem;color:var(--ink-2)}
+  .hero-points li{position:relative;padding-left:30px}
+  .hero-points li::before{content:"✓";position:absolute;left:2px;top:0;color:var(--ink);font-weight:700}
+  .hero-promise{margin-top:22px;padding:16px 18px;border-left:3px solid var(--coral);background:var(--paper);border-radius:0 12px 12px 0;color:var(--ink-2);min-height:5.2em}
+  .hero-promise b{color:var(--ink)}
+
+  /* upload + redactor */
+  .upload{padding:26px}
+  .upload h3{margin-bottom:.7em}
+  .upload .sub{color:var(--muted);font-size:.92rem;margin-bottom:18px}
+  .privacy-bar{margin:16px 0 0}
+  .privacy-row{display:flex;align-items:center;gap:8px}
+  .privacy-row label{font-weight:400;font-size:.9rem;color:var(--muted);cursor:pointer}
+  .privacy-row svg{flex:0 0 auto}
+  .privacy-bar p{font-size:.8rem;color:var(--muted);margin:4px 0 0}
+  .switch{margin-left:auto;flex:0 0 auto;width:36px;height:20px;border-radius:999px;background:#e9a9be;position:relative;border:0;cursor:pointer}
+  .switch::after{content:"";position:absolute;top:3px;left:19px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s}
+  .switch[aria-checked="false"]{background:#c9bfc4}
+  .switch[aria-checked="false"]::after{left:3px}
+  .doc{padding:0;font:12.5px/1.7 "SFMono-Regular",Menlo,Consolas,monospace;color:#4a4248}
+  .preview{border:0;padding:0;margin:-2px 0 4px}
+  .preview summary{font-size:.8rem;font-weight:400;color:var(--rose);list-style:none;cursor:pointer;display:inline-flex;gap:6px;align-items:center;justify-content:flex-start}
+  .preview summary::-webkit-details-marker{display:none}
+  .preview summary::after{content:none}
+  .preview .doc{margin-top:8px}
+  .doc .tag{display:block;font:600 .7rem Inter,sans-serif;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+  .pii{border-radius:4px;padding:0 3px;transition:all .2s}
+  .redacting .pii{background:var(--ink);color:transparent;user-select:none}
+  .redacting .pii::selection{background:transparent}
+  .doc .keep{background:#eef8c4;border-radius:4px;padding:0 3px}
+  .chat{background:#fff;border:1px solid #ecd9df;border-radius:18px;padding:12px 12px 10px 16px;box-shadow:0 2px 10px rgba(35,28,33,.05)}
+  .chat textarea{width:100%;border:0;resize:none;font:inherit;font-size:.98rem;color:var(--ink);background:transparent;outline:none}
+  .chat textarea::placeholder{color:#9a9096}
+  .chat-bar{display:flex;align-items:center;gap:8px;margin-top:6px}
+  .chip-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:.4em .8em;font:500 .85rem Inter,sans-serif;color:var(--ink-2);cursor:pointer}
+  .chip-btn.hl{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .send{margin-left:auto;width:36px;height:36px;border-radius:50%;border:0;background:var(--lime);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+  .drop{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .drop .btn{flex:1 1 auto;justify-content:center}
+  .fine{font-size:.8rem;color:var(--muted);margin-top:12px}
+  .demo-msg{display:none;margin-top:12px;font-size:.88rem;background:var(--coral-soft);color:#8a3320;border-radius:10px;padding:10px 12px}
+
+  /* segments */
+  .seg-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+  .seg{padding:32px}
+  .seg .num{font-family:Inter,system-ui,sans-serif;font-size:.95rem;color:var(--coral);font-weight:600}
+  .seg ul{padding-left:1.1em;margin:0 0 22px;color:var(--ink-2)}
+  .seg li{margin-bottom:.4em}
+  .sources{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 20px}
+  .sources span{font-size:.8rem;border:1px solid var(--line);border-radius:8px;padding:.3em .6em;background:#fffdf9;color:var(--ink-2)}
+  .family{margin-top:24px;padding:26px 32px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--ink);color:#f1ece3;border-radius:var(--r)}
+  .family h3{color:#fff;margin:0 0 .2em}
+  .family p{margin:0;color:#cfd8dc;max-width:40em}
+  .family .btn-ghost{color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+
+  /* privacy section */
+  .privacy{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:40px 0 30px}
+  .step{padding:26px;border-radius:var(--r);background:var(--bg);border:1px solid var(--line)}
+  .step .n{width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:600;margin-bottom:14px}
+  .step p{color:var(--ink-2);margin:0}
+  .plain{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .plain .card{padding:24px 26px}
+  .plain ul{margin:0;padding-left:1.1em;color:var(--ink-2)}
+
+  /* memory */
+  .mem-grid{display:grid;grid-template-columns:1fr}
+  .mem-grid .lead{max-width:44em}
+  .feat{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 40px;margin-top:26px}
+  @media (max-width:900px){.feat{grid-template-columns:1fr}}
+  .feat div{display:grid;grid-template-columns:28px 1fr;gap:12px}
+  .feat i{font-style:normal;width:28px;height:28px;border-radius:8px;background:var(--coral-soft);color:var(--coral);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+  .feat b{display:block}
+  .feat span{color:var(--ink-2);font-size:.95rem}
+  .timeline{padding:24px 26px}
+  .timeline .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .timeline .hd strong{font-size:1.15rem}
+  .ev{display:grid;grid-template-columns:70px 14px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:.93rem}
+  .ev:first-of-type{border-top:0}
+  .ev .d{color:var(--muted);font-size:.83rem;padding-top:2px}
+  .ev .dot{width:10px;height:10px;border-radius:50%;background:var(--ink);margin-top:7px}
+  .ev.alert .dot{background:var(--rose)}
+  .ev small{display:block;color:var(--muted)}
+  .spark{display:flex;align-items:flex-end;gap:4px;height:34px;margin-top:6px}
+  .spark span{width:14px;background:#efc2d1;border-radius:3px 3px 0 0}
+  .spark span:last-child{background:var(--coral)}
+  .example{font-size:.75rem;color:var(--muted);margin-top:10px}
+
+  /* vs gpt */
+  .vs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}
+  .vs .card{padding:26px}
+  .vs .k{font-family:Inter,system-ui,sans-serif;font-weight:800;font-size:2.6rem;letter-spacing:-.04em;color:var(--rose);line-height:1;margin-bottom:.3em}
+
+  /* pricing */
+  .pricing{padding-top:44px;padding-bottom:44px;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .price-grid{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:22px;margin-top:40px;align-items:stretch}
+  .plan{padding:28px;display:flex;flex-direction:column;background:#fff}
+  .plan.main{border:2px solid var(--rose);background:#fff;position:relative}
+  .plan.main::before{content:"Full companion";position:absolute;top:-12px;left:24px;background:var(--lime);color:var(--ink);font-size:.75rem;font-weight:600;padding:.2em .7em;border-radius:999px}
+  .plan .amt{font-family:Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.03em;font-size:2.4rem;line-height:1;margin:.2em 0}
+  .plan .amt small{font-family:Inter,sans-serif;font-size:.95rem;color:var(--muted);font-weight:500}
+  .plan ul{list-style:none;padding:0;margin:16px 0 22px;flex:1}
+  .plan li{padding:7px 0 7px 26px;position:relative;font-size:.95rem;border-top:1px solid var(--line)}
+  .plan li::before{content:"✓";position:absolute;left:2px;color:var(--teal);font-weight:700}
+  .plan li.no::before{content:"–";color:var(--muted)}
+  .plan li.no{color:var(--muted)}
+  .consult td{padding:7px 0;border-top:1px solid var(--line);font-size:.93rem}
+  .consult td:last-child{text-align:right;font-weight:600}
+  .consult{width:100%;border-collapse:collapse;margin:14px 0 18px}
+
+  /* faq */
+  #faq details{border-top:1px solid var(--line);padding:18px 0}
+  #faq details:last-of-type{border-bottom:1px solid var(--line)}
+  #faq summary{cursor:pointer;font-weight:600;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  #faq summary::after{content:"+";color:var(--teal);font-size:1.3rem;line-height:1}
+  #faq details[open] summary::after{content:"–"}
+  #faq details p{color:var(--ink-2);margin:.7em 0 0;max-width:46em}
+  #faq{padding-top:44px;padding-bottom:44px}
+  .faq-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:14px 48px}
+  #faq details:first-of-type{border-top:0;padding-top:0}
+
+  /* cta */
+  .final{text-align:center;padding-top:44px}
+  .final .lead{margin:0 auto 28px}
+
+  footer{background:var(--ink);color:#cfd8dc;padding:44px 0;font-size:.88rem}
+  footer .wrap{display:grid;gap:14px}
+  footer strong{color:#fff}
+
+  /* concept notes */
+  .note{display:none;margin:18px 0 0;background:var(--note);border:1px solid var(--note-line);border-radius:12px;padding:12px 14px 12px 40px;font-size:.88rem;color:#4d4100;position:relative;max-width:60em}
+  .note::before{content:"✎";position:absolute;left:14px;top:11px;font-size:1rem}
+  .note b{color:#3a3100}
+  body.notes .note{display:block}
+
+  @media (max-width:900px){
+    nav ul{display:none}
+    .hero-grid,.mem-grid,.faq-grid,.plain{grid-template-columns:1fr}
+    .seg-grid,.steps,.vs,.price-grid{grid-template-columns:1fr}
+    section{padding:64px 0}
+    .hero{padding-top:36px}
+  }
+  @media (max-width:520px){
+    body{font-size:16px}
+    .wrap{padding:0 18px}
+    nav .btn{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="concept" role="note">
+  <div class="wrap">
+    <div><b>Concept by Nastia Larkina.</b> Not affiliated with, endorsed by or built by HealzAI Inc. An independent product exploration for discussion; nothing on this page works or collects data.</div>
+    <button id="notesBtn" type="button" aria-pressed="false">Show concept notes</button>
+  </div>
+</div>
+
+<nav>
+  <div class="wrap">
+    <a class="wordmark" href="#top">Healz<small>concept</small></a>
+    <ul>
+      <li><a href="#memory">How it remembers</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn btn-primary" href="#top">Decode a report free &rarr;</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>AI companion for cancer care</h1>
+      <ul class="hero-points">
+        <li>Keeps every report, scan and lab result together</li>
+        <li>Explains them in plain language</li>
+        <li>Gets you ready for every visit</li>
+        <li>Brings in an oncologist when you need a person</li>
+      </ul>
+
+      <div class="note"><b>What changed vs. healz.ai:</b> the first screen leads with what keeps people paying (case memory and treatment support), not "find what doctors missed". One input for everyone, right on the first screen. Below it, six identical "Use Healz when" scenarios become five situations, each with its own value and a chat that opens already set up for that case. The family entry is a first-class door, not a FAQ line. <b>First results</b> is my first bet segment (goal = registrations): free first decode is the entry point, and search pages from the knowledge base ("what does HER2 positive mean") lead here.</div>
+    </div>
+
+    <div class="card upload" aria-labelledby="up-h">
+      <h3 id="up-h">Ask Healz or decode a report, free</h3>
+      <div class="ctx" id="ctx" hidden><span id="ctxLabel"></span><button type="button" id="ctxX" aria-label="Clear situation">×</button></div>
+
+      <div class="chat">
+        <textarea id="chatIn" rows="3" aria-label="Your message"></textarea>
+        <div class="chat-bar">
+          <button class="chip-btn hl demoUp" type="button" id="attachBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.1l-9.2 9.2a6 6 0 01-8.5-8.5l9.2-9.2a4 4 0 015.7 5.7l-9.2 9.2a2 2 0 01-2.8-2.8l8.5-8.5"/></svg><span>Attach a report</span></button>
+          <button class="chip-btn demoUp" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg><span>Photo</span></button>
+          <button class="send demoUp" type="button" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="privacy-bar">
+        <div class="privacy-row">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#cf7c98" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          <label for="redSwitch">Hide personal data</label>
+          <button class="switch" id="redSwitch" role="switch" aria-checked="true"></button>
+        </div>
+      </div>
+
+      <details class="preview">
+      <summary>Preview what will be sent (sample)</summary>
+      <div class="doc redacting" id="doc">
+        SURGICAL PATHOLOGY REPORT<br>
+        Patient: <span class="pii">Jane A. Doe</span> &nbsp; DOB: <span class="pii">04/12/1968</span><br>
+        MRN: <span class="pii">0048-221-7</span> &nbsp; Address: <span class="pii">12 Elm St, Springfield</span><br>
+        Specimen: Left breast, core needle biopsy<br>
+        Diagnosis: <span class="keep">Invasive ductal carcinoma, grade 2</span><br>
+        ER <span class="keep">positive (90%)</span>, PR <span class="keep">positive</span>, HER2 <span class="keep">1+ (negative)</span>
+      </div>
+      </details>
+
+      <div class="demo-msg" id="demoMsg">This is a concept page. Nothing is sent, uploaded or stored.</div>
+      <div class="fine">Messages from Healz AI are informational. For medical advice, talk to your doctor. For emergencies, call 112. <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-1px"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></div>
+
+      <div class="note"><b>My bet: anonymization in plain sight.</b> On healz.ai the built-in redactor is one card in the middle of the page. Fear of uploading medical data sits right on the path to the first value, so the redactor lives next to the upload button, is on by default and shows a live preview. And the first decode happens before sign-up, so people feel the value before they pay with their email.</div>
+    </div>
+  </div>
+</header>
+
+<section id="situations" class="sit">
+  <div class="wrap">
+    <h2>Where are you right now?</h2>
+    <div class="who" role="tablist" aria-label="Choose your situation">
+      <button type="button" role="tab" aria-pressed="false" data-k="symptoms">I have symptoms</button>
+      <button type="button" role="tab" aria-pressed="true" data-k="new">I just got results</button>
+      <button type="button" role="tab" aria-pressed="false" data-k="treat">I'm in treatment</button>
+      <button type="button" role="tab" aria-pressed="false" data-k="remission">I'm in remission</button>
+      <button type="button" role="tab" aria-pressed="false" data-k="family">I'm helping someone</button>
+    </div>
+    <div class="card sit-panel" id="sitPanel" aria-live="polite">
+      <div>
+        <h3 id="sitTitle"></h3>
+        <p id="sitLead"></p>
+        <a class="btn btn-primary" href="#top" id="sitTry">Try Healz &rarr;</a>
+      </div>
+      <ul class="sit-points" id="sitPoints"></ul>
+    </div>
+    <div class="note"><b>Customized start.</b> "Try Healz" opens the same chat, but already set up for the chosen situation: a tag above the input and a tailored first prompt. On the real product this could also pick the right onboarding questions (stage, role) and the first value to show.</div>
+  </div>
+</section>
+
+
+<section id="memory">
+  <div class="wrap mem-grid">
+    <div>
+      <div class="eyebrow">Why people stay</div>
+      <h2>It remembers, so you don't have to</h2>
+      <p class="lead">Treatment is months of reports, numbers and decisions spread across clinics. Healz keeps the whole story and connects each new result to everything before it.</p>
+      <div class="feat">
+        <div><i>1</i><p><b>One timeline</b><span>Every report, scan, lab and cycle in order, from the first biopsy on.</span></p></div>
+        <div><i>2</i><p><b>Trends, not snapshots</b><span>See how markers and blood counts move, and what changed since last time.</span></p></div>
+        <div><i>3</i><p><b>Between visits</b><span>Log side effects and get a clear "watch it" or "call your team today".</span></p></div>
+        <div><i>4</i><p><b>Ready for every appointment</b><span>A one-page summary and the questions worth asking, to print or share.</span></p></div>
+        <div><i>5</i><p><b>Connect your records, skip the uploads <span class="pill soon">planned</span></b><span>With your consent, reports, labs and scans flow in from your hospital system.</span></p></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap"><div class="note"><b>The core value.</b> Press and reviews suggest people stay for memory and support during treatment (daily/weekly use, one user uploaded 1,500 documents), while the current landing puts root-cause on the first screen and hides memory mid-page. Here memory is the headline and the proof. <b>Record import</b> serves my second bet segment (people in treatment, goal = retention and revenue): manual upload is the main friction with dozens of documents, and pulling records with consent closes the gap with ChatGPT Health, which already does this in the US.</div></div>
+</section>
+
+
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <h2>Know what you pay for</h2>
+    <p class="lead">The subscription covers the AI companion. Oncologist reviews are a separate, one-time purchase, always shown with the price before you agree.</p>
+
+    <div class="price-grid">
+      <div class="card plan">
+        <h3>Free</h3>
+        <div class="amt">$0</div>
+        <ul>
+          <li>10 free messages</li>
+          <li>Questions to ask your oncologist</li>
+          <li class="no">Ongoing chat and case memory</li>
+        </ul>
+        <a class="btn btn-ghost" href="#top">Decode a report</a>
+      </div>
+
+      <div class="card plan main">
+        <h3>PLUS</h3>
+        <div class="amt">$69 <small>/ month</small></div>
+        <div style="color:var(--muted);font-size:.92rem">or $499 / year (save 40%)</div>
+        <ul>
+          <li>Unlimited questions about your case</li>
+          <li>All documents decoded and kept in one timeline</li>
+          <li>Lab trends and side-effect check-ins</li>
+          <li>Visit prep before every appointment</li>
+          <li>Family members in the same case</li>
+          <li class="no">Oncologist reviews (see right)</li>
+        </ul>
+        <a class="btn btn-primary" href="#top">Start my case file</a>
+      </div>
+
+      <div class="card plan">
+        <h3>Oncologist review</h3>
+        <div style="color:var(--muted);font-size:.92rem">One-time, separate from PLUS</div>
+        <table class="consult">
+          <tr><td>Specialist consultation</td><td>$399</td></tr>
+          <tr><td>MRI / imaging read</td><td>$449</td></tr>
+          <tr><td>Senior oncologist</td><td>$599</td></tr>
+          <tr><td>Full oncology review</td><td>$1,790</td></tr>
+        </table>
+        <a class="btn btn-ghost" href="#faq">How reviews work</a>
+      </div>
+    </div>
+    <div class="fine">Prices as listed on healz.ai and healz.ai/about in December 2026. Which features sit in Free vs. PLUS is a concept proposal.</div>
+    <div class="note"><b>Clear $69.</b> Today "top oncologists in one chat" reads like it's in the subscription, while consultations are sold separately on /about. And after sign-up people get "10 free messages" without knowing what counts. Here: one free decode with a clear outcome, a clear PLUS list, and reviews priced up front.</div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq-grid">
+    <div>
+      <div class="eyebrow">Questions</div>
+      <h2>Before you upload anything</h2>
+    </div>
+    <div>
+      <details open><summary>Do I need to sign up to try it?</summary><p>No. You can start right away, and you get 10 free messages.</p></details>
+      <details><summary>What exactly is hidden when I redact?</summary><p>Names, birth date, address, phone, email and record or insurance numbers. You see a preview with everything blacked out and can hide or show any line before sending.</p></details>
+      <details><summary>I'm the daughter / partner / friend. Can I use it?</summary><p>Yes. Start a case on their behalf and invite them, or join a case they started. You both see the same timeline.</p></details>
+      <details><summary>What's included in $69, and what costs extra?</summary><p>PLUS covers the AI companion: unlimited questions, all documents, timeline, trends, visit prep and family access. Reviews by an oncologist are one-time purchases from $399, always shown with the price first.</p></details>
+      <details><summary>Can I connect my hospital records instead of uploading?</summary><p>This is planned: with your consent, records from US patient portals (Epic, Oracle Health) and European national systems such as Finland's OmaKanta would flow in automatically.</p></details>
+      <details><summary>Does it replace my oncologist?</summary><p>No. Healz is an educational service, not a medical provider. It helps you understand your case and prepare; decisions are made with your care team. AI can make mistakes.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Start with one document</h2>
+    <p class="lead">Your name stays out of it, and it costs nothing. If it helps, Healz can keep the rest of the story for you.</p>
+    <a class="btn btn-primary" href="#top">Decode a report free</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><strong>Concept by Nastia Larkina, December 2026.</strong> An independent product exploration of how Healz's value could be communicated. Not affiliated with, endorsed by or built by HealzAI Inc. No logos or brand assets of HealzAI Inc. are used.</div>
+    <div>All examples are fictional; there are no testimonials or metrics on this page. Prices are quoted from healz.ai as of December 2026. Healz is an educational service, not a medical provider; always discuss medical decisions with your doctor.</div>
+  </div>
+</footer>
+
+<script>
+  // situations
+  const S = {
+    symptoms:{label:"I have symptoms", title:"Make sense of the waiting", lead:"Symptoms, tests and no answer yet. Healz helps you understand what's happening and what to ask, without scaring you or falsely reassuring you. It doesn't diagnose.",
+      points:[["Your results, in plain language","Blood tests, ultrasound or scan reports explained while you wait for the doctor."],["What each next exam is for","Why the doctor ordered it and what it can and can't show."],["Questions that move things forward","What to ask your GP or specialist to get to an answer sooner."],["When not to wait","Clear signs that mean you should push for an urgent appointment."]],
+      holder:"Describe what's going on, e.g. a lump I noticed two weeks ago, my doctor ordered an ultrasound..."},
+    new:{label:"I just got results", title:"Understand your first report", lead:"A pathology, biopsy or imaging report and no treatment plan yet. Get it explained before your first oncology visit.",
+      points:[["Every term explained","Stage, grade, ER/PR, HER2, EGFR, PD-L1 and what they mean for you."],["What it says, and what it doesn't yet","Which questions the report answers and which need more tests."],["Ready for your first oncology visit","A short list of questions worth asking."],["A second look when it matters","An oncologist can review your case before a big decision (paid separately)."]],
+      holder:"Attach your report, or ask: what does HER2 1+ mean?"},
+    treat:{label:"I'm in treatment", title:"One place for the whole treatment", lead:"Dozens of reports, labs and visits across different doctors. Healz keeps the whole picture and helps between appointments.",
+      points:[["One timeline","Every report, scan, lab and cycle in order."],["Trends, not snapshots","See how markers and blood counts change from cycle to cycle."],["Between visits","Log side effects and get a clear \"watch it\" or \"call your team today\"."],["Prepared for every appointment","A one-page summary and the questions worth asking."]],
+      holder:"Attach new results, or ask: is this side effect normal after cycle 2?"},
+    remission:{label:"I'm in remission", title:"Follow-up without the guesswork", lead:"Treatment is over, follow-up isn't. Your history stays in one place for every check-up.",
+      points:[["Your whole history, kept","Every report and treatment from diagnosis on, in one case file."],["New symptom? See the connection","Link it to past treatment and know whether to bring it up."],["Calmer check-ups","Understand each follow-up scan and lab, and what changed."],["Reminders","Know when the next check-up or test is due."]],
+      holder:"Attach your follow-up results, or ask: could this new symptom be related to my old treatment?"},
+    family:{label:"I'm helping someone", title:"Help without being in the room", lead:"You're the daughter, partner or friend who reads everything and asks the questions. Healz keeps the family on the same page.",
+      points:[["Start a case for them, or join theirs","Invite the patient in, or ask them to invite you."],["Everyone sees the same picture","No retelling the story to each relative."],["Questions to ask together","Prepared before every appointment you go to with them."],["Share a summary","Send a plain-language update to the rest of the family."]],
+      holder:"Attach their report, or ask: what should we ask the oncologist on Monday?"}
+  };
+  let current='new';
+  function renderSituation(k){
+    current=k; const d=S[k];
+    document.getElementById('sitTitle').textContent=d.title;
+    document.getElementById('sitLead').textContent=d.lead;
+    document.getElementById('sitPoints').innerHTML=d.points.map(p=>'<li><b>'+p[0]+'</b>'+p[1]+'</li>').join('');
+  }
+  document.querySelectorAll('.who button').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('.who button').forEach(x=>x.setAttribute('aria-pressed','false'));
+      b.setAttribute('aria-pressed','true');
+      renderSituation(b.dataset.k);
+    });
+  });
+  const chatIn=document.getElementById('chatIn'), ctx=document.getElementById('ctx');
+  const defaultHolder="Describe what's going on, or attach a report...";
+  chatIn.placeholder=defaultHolder;
+  document.getElementById('sitTry').addEventListener('click',e=>{
+    e.preventDefault();
+    const d=S[current];
+    document.getElementById('ctxLabel').textContent='Set up for: '+d.label;
+    ctx.hidden=false;
+    chatIn.placeholder=d.holder;
+    document.getElementById('top').scrollIntoView({behavior:'smooth'});
+    setTimeout(()=>chatIn.focus({preventScroll:true}),500);
+  });
+  document.getElementById('ctxX').addEventListener('click',()=>{ctx.hidden=true;chatIn.placeholder=defaultHolder;});
+  renderSituation('new');
+
+  // redaction toggle
+  const sw = document.getElementById('redSwitch'), doc = document.getElementById('doc');
+  sw.addEventListener('click',()=>{
+    const on = sw.getAttribute('aria-checked')!=='true';
+    sw.setAttribute('aria-checked', on);
+    doc.classList.toggle('redacting', on);
+  });
+
+  // demo upload
+  document.querySelectorAll('.demoUp').forEach(b=>b.addEventListener('click',()=>{
+    document.getElementById('demoMsg').style.display='block';
+  }));
+
+  // concept notes
+  const nb = document.getElementById('notesBtn');
+  function setNotes(on){
+    document.body.classList.toggle('notes', on);
+    nb.setAttribute('aria-pressed', on);
+    nb.textContent = on ? 'Hide concept notes' : 'Show concept notes';
+  }
+  nb.addEventListener('click',()=>setNotes(!document.body.classList.contains('notes')));
+  if (location.hash === '#notes' || new URLSearchParams(location.search).has('notes')) setNotes(true);
+</script>
+</body>
+</html>
