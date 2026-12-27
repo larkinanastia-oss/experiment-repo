@@ -363,11 +363,13 @@
       app.appendChild(card);
       setTimeout(function () { input.focus({ preventScroll: true }); }, 50);
     } else {
-      // The present's place was shown in the celebration; this card only says what comes next.
+      // Keep the present's place here too, so it is never lost when the celebration is closed.
+      var last = (dayState[di] || [])[day.tasks.length - 1];
       var lastDay = di === content.days.length - 1;
       app.appendChild(el('div', { class: 'card prize' }, [
         el('img', { class: 'card-tree' + (lastDay ? ' newyear' : ' envelope'), src: lastDay ? 'days/newyear-' + PICS + '.jpg?v=' + (window.__assetVersion || '') : 'envelope.jpg?v=' + (window.__assetVersion || ''),
           onerror: function () { if (this.src.indexOf('tree.jpg') < 0) this.src = TREE_IMG; }, alt: '' }),
+        el('p', { class: 'present-place', text: (last && last.prize) || t('Спроси маму или папу!', 'Ask Mum or Dad!') }),
         el('p', { text: lastDay ? t('С Новым годом!', 'Happy New Year!') : t('Следующий конверт открой завтра утром.', 'Open the next envelope tomorrow morning.') })
       ]));
     }

@@ -263,6 +263,7 @@ body {
 }
 .prize .big { font-size: 56px; line-height: 1; }
 .prize p { margin: 12px 0 0; color: var(--bg-bottom); font-size: 23px; font-weight: 500; line-height: 1.4; }
+.prize .present-place { font-size: 28px; line-height: 1.25; color: #7A5640; }
 
 
 /* ---------- search for the next hidden task ---------- */
