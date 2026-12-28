@@ -7,7 +7,9 @@
   var PARENT = params.get('parent') === '1';
   // English copy when the content file says lang: 'en' (the demo); guessed from the link until it loads.
   var EN = KID === 'demo';
-  function t(ru, en) { return EN ? en : ru; }
+  // One day can be in Finnish (lang: 'fi' on the day, for a guest); set in render() for that day's screens, and for its card and greeting on the calendar.
+  var FI = false;
+  function t(ru, en, fi) { return EN ? en : FI && fi ? fi : ru; }
   // The demo opens every day and shows the «ready» button at once.
   var DEMO = false;
   var app = document.getElementById('app');
@@ -38,6 +40,11 @@
   var PRAISE = ['Верно!', 'Молодец!', 'Ура, правильно!', 'Здорово!', 'Отлично!'];
   var TRY_AGAIN = ['Пока не то. Попробуй ещё раз!', 'Почти! Подумай ещё немного.',
     'Не совсем. Попробуй снова!', 'Хм, давай ещё разок!'];
+
+  // The Finnish day speaks to two children, so «you» is plural.
+  var PRAISE_FI = ['Oikein!', 'Hienoa!', 'Jee, oikein meni!', 'Mahtavaa!', 'Loistavaa!'];
+  var TRY_AGAIN_FI = ['Ei vielä. Yrittäkää uudelleen!', 'Melkein! Miettikää vielä vähän.',
+    'Ei ihan. Yrittäkää uudelleen!', 'Hmm, kokeillaan vielä kerran!'];
 
   var content = null;     // encrypted content file
   var source = null;      // plain source, only after the parent enters the password
@@ -111,6 +118,7 @@
   }
   function prettyDate(dateStr) {
     var d = dateStr.split('-').map(Number);
+    if (FI) return d[2] + '. joulukuuta'; // the quest only runs in December
     return d[2] + ' ' + MONTHS[d[1] - 1];
   }
   function isUnlocked(day) {
@@ -124,17 +132,17 @@
     return many;
   }
   function countdownText(ms) {
-    if (ms <= 0) return t('Уже открывается!', 'Opening now!');
+    if (ms <= 0) return t('Уже открывается!', 'Opening now!', 'Avautuu nyt!');
     var s = Math.floor(ms / 1000);
     var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600),
         m = Math.floor(s % 3600 / 60), sec = s % 60;
     var out = [];
-    function unit(n, one, few, many, en) { return n + ' ' + (EN ? en + (n === 1 ? '' : 's') : plural(n, one, few, many)); }
-    if (d) out.push(unit(d, 'день', 'дня', 'дней', 'day'));
-    if (d || h) out.push(unit(h, 'час', 'часа', 'часов', 'hour'));
-    out.push(unit(m, 'минута', 'минуты', 'минут', 'minute'));
-    if (!d) out.push(unit(sec, 'секунда', 'секунды', 'секунд', 'second'));
-    return t('Осталось:', 'Time left:') + '\n' + out.join(' ');
+    function unit(n, one, few, many, en, fi) { return n + ' ' + (EN ? en + (n === 1 ? '' : 's') : FI ? fi[n === 1 ? 0 : 1] : plural(n, one, few, many)); }
+    if (d) out.push(unit(d, 'день', 'дня', 'дней', 'day', ['päivä', 'päivää']));
+    if (d || h) out.push(unit(h, 'час', 'часа', 'часов', 'hour', ['tunti', 'tuntia']));
+    out.push(unit(m, 'минута', 'минуты', 'минут', 'minute', ['minuutti', 'minuuttia']));
+    if (!d) out.push(unit(sec, 'секунда', 'секунды', 'секунд', 'second', ['sekunti', 'sekuntia']));
+    return t('Осталось:', 'Time left:', 'Aikaa jäljellä:') + '\n' + out.join(' ');
   }
 
   /* ---------- tiny DOM helper ---------- */
@@ -242,7 +250,7 @@
 
   function header(backTo) {
     return el('div', { class: 'top' }, [
-      backTo ? el('button', { class: 'icon-btn', type: 'button', text: t('← Назад', '← Back'), onclick: backTo }) : null,
+      backTo ? el('button', { class: 'icon-btn', type: 'button', text: t('← Назад', '← Back', '← Takaisin'), onclick: backTo }) : null,
       el('div', { class: 'spacer' })
     ]);
   }
@@ -250,6 +258,9 @@
   function render() {
     stopTimer();
     app.innerHTML = '';
+    var shown = view.name === 'day' ? content.days[view.day] : null;
+    FI = !EN && !!shown && shown.lang === 'fi';
+    document.documentElement.lang = EN ? 'en' : FI ? 'fi' : 'ru';
     if (view.name === 'day') renderDay(view.day);
     else renderCalendar();
   }
@@ -262,16 +273,24 @@
 
   function renderCalendar() {
     // No top bar on the calendar (it would be empty), so the greeting sits higher.
-    app.appendChild(el('h1', { class: 'hello', text: t('Привет, ', 'Hi, ') + content.name + '!' }));
-    app.appendChild(el('p', { class: 'sub', text: t('Каждый день задания и подарок.', 'Tasks and a present every day.') }));
+    // On the guest's day the greeting names both children; parent mode shows it in advance too.
+    var today = helsinkiToday();
+    var guestDay = content.days.filter(function (d) {
+      return d.greeting && (today === d.unlockDate || (PARENT && today < d.unlockDate));
+    })[0];
+    FI = !EN && !!guestDay && guestDay.lang === 'fi';
+    app.appendChild(el('h1', { class: 'hello', text: guestDay ? guestDay.greeting : t('Привет, ', 'Hi, ') + content.name + '!' }));
+    app.appendChild(el('p', { class: 'sub', text: t('Каждый день задания и подарок.', 'Tasks and a present every day.', 'Joka päivä tehtäviä ja lahja.') }));
+    FI = false;
 
     var doors = el('div', { class: 'doors' });
     content.days.forEach(function (day, di) {
+      FI = !EN && day.lang === 'fi'; // this card only
       var unlocked = isUnlocked(day);
       var done = isDone(di);
       var count = (dayState[di] || []).length;
       var cls = 'door ' + (!unlocked ? 'locked' : done ? 'done' : 'open');
-      var state = !unlocked ? t('Закрыто', 'Locked') : done ? t('Пройдено!', 'Done!') : count ? t('Задание ', 'Task ') + (count + 1) : t('Открыто!', 'Open!');
+      var state = !unlocked ? t('Закрыто', 'Locked', 'Suljettu') : done ? t('Пройдено!', 'Done!', 'Valmis!') : count ? t('Задание ', 'Task ', 'Tehtävä ') + (count + 1) : t('Открыто!', 'Open!', 'Avoinna!');
       doors.appendChild(el('button', {
         class: cls, type: 'button',
         'aria-label': prettyDate(day.unlockDate) + ', ' + state,
@@ -285,12 +304,13 @@
           onerror: function () { if (this.src.indexOf('tree.jpg') < 0) this.src = TREE_IMG; }
         }),
         el('span', { class: 'date' }, [
-          el('span', { class: 'day-num', text: String(+day.unlockDate.slice(8, 10)) }),
-          el('span', { class: 'month', text: MONTHS[+day.unlockDate.slice(5, 7) - 1] })
+          el('span', { class: 'day-num', text: String(+day.unlockDate.slice(8, 10)) + (FI ? '.' : '') }),
+          el('span', { class: 'month', text: FI ? 'joulukuuta' : MONTHS[+day.unlockDate.slice(5, 7) - 1] })
         ]),
         el('span', { class: 'state', text: state })
       ]));
     });
+    FI = false;
     app.appendChild(doors);
 
     if (PARENT) app.appendChild(parentPanel());
@@ -322,7 +342,7 @@
       card.appendChild(el('img', { class: 'card-tree search-img', src: 'magnifier.jpg?v=' + (window.__assetVersion || ''), alt: '' }));
       card.appendChild(el('p', { class: 'hint-text', text: hidingHint }));
       var openAt = PARENT || DEMO ? 0 : loadHintAt(day.day) + SEARCH_WAIT_MS;
-      var readyText = EN ? 'I’m ready to answer' : content.gender === 'f' ? 'Готова отвечать' : content.gender === 'm' ? 'Готов отвечать' : 'Готов(а) отвечать';
+      var readyText = EN ? 'I’m ready to answer' : FI ? 'Olemme valmiita vastaamaan' : content.gender === 'f' ? 'Готова отвечать' : content.gender === 'm' ? 'Готов отвечать' : 'Готов(а) отвечать';
       var openBtn = el('button', {
         class: 'big-btn', type: 'button', text: readyText,
         onclick: function () {
@@ -345,11 +365,11 @@
         class: 'answer', type: 'text', id: 'answer',
         autocomplete: 'off', autocorrect: 'off', autocapitalize: 'off', spellcheck: 'false',
         inputmode: content.keyboard === 'numeric' ? 'numeric' : 'text',
-        enterkeyhint: 'done', 'aria-label': t('Ответ на задание ', 'Answer to task ') + (ti + 1),
-        placeholder: t('Ответ', 'Answer')
+        enterkeyhint: 'done', 'aria-label': t('Ответ на задание ', 'Answer to task ', 'Vastaus tehtävään ') + (ti + 1),
+        placeholder: t('Ответ', 'Answer', 'Vastaus')
       });
       var feedback = el('p', { class: 'feedback', role: 'status' });
-      var btn = el('button', { class: 'big-btn', type: 'submit', text: t('Проверить', 'Check') });
+      var btn = el('button', { class: 'big-btn', type: 'submit', text: t('Проверить', 'Check', 'Tarkista') });
       var taskText = ti === 0 ? day.firstTask : (solved[ti - 1] || {}).next;
       var form = el('form', {
         autocomplete: 'off',
@@ -369,8 +389,8 @@
       app.appendChild(el('div', { class: 'card prize' }, [
         el('img', { class: 'card-tree' + (lastDay ? ' newyear' : ' envelope'), src: lastDay ? 'days/newyear-' + PICS + '.jpg?v=' + (window.__assetVersion || '') : 'envelope.jpg?v=' + (window.__assetVersion || ''),
           onerror: function () { if (this.src.indexOf('tree.jpg') < 0) this.src = TREE_IMG; }, alt: '' }),
-        el('p', { class: 'present-place', text: (last && last.prize) || t('Спроси маму или папу!', 'Ask Mum or Dad!') }),
-        el('p', { text: lastDay ? t('С Новым годом!', 'Happy New Year!') : t('Следующий конверт открой завтра утром.', 'Open the next envelope tomorrow morning.') })
+        el('p', { class: 'present-place', text: (last && last.prize) || t('Спроси маму или папу!', 'Ask Mum or Dad!', 'Kysykää äidiltä tai isältä!') }),
+        el('p', { text: lastDay ? t('С Новым годом!', 'Happy New Year!') : t('Следующий конверт открой завтра утром.', 'Open the next envelope tomorrow morning.', 'Avatkaa seuraava kirjekuori huomenna aamulla.') })
       ]));
     }
   }
@@ -380,7 +400,7 @@
     var cd = el('p', { class: 'countdown' });
     app.appendChild(el('div', { class: 'card locked-card' }, [
       el('img', { class: 'card-tree', src: dayImage(day, false), alt: '' }),
-      el('h2', { text: t('Этот день откроется ', 'This day opens on ') + prettyDate(day.unlockDate) + t(' в ', ' at ') + UNLOCK_LABEL }),
+      el('h2', { text: t('Этот день откроется ', 'This day opens on ', 'Tämä päivä avautuu ') + prettyDate(day.unlockDate) + t(' в ', ' at ', ' klo ') + UNLOCK_LABEL }),
       cd
     ]));
     var label = el('span', { class: 'cd-label' });
@@ -421,9 +441,9 @@
         void input.offsetWidth;
         input.classList.add('shake');
         feedback.className = 'feedback wrong';
-        feedback.textContent = pick(TRY_AGAIN);
+        feedback.textContent = pick(FI ? TRY_AGAIN_FI : TRY_AGAIN);
         if (wrongCount[key] >= 3) {
-          feedback.appendChild(el('span', { class: 'nudge', text: t('Если трудно — спроси маму или папу 🙂', 'If it’s hard, ask Mum or Dad 🙂') }));
+          feedback.appendChild(el('span', { class: 'nudge', text: t('Если трудно — спроси маму или папу 🙂', 'If it’s hard, ask Mum or Dad 🙂', 'Jos on vaikeaa, kysykää äidiltä tai isältä 🙂') }));
         }
         input.focus();
         return;
@@ -448,16 +468,16 @@
 
     var close = function () { overlay.remove(); render(); };
     var btn = el('button', { class: 'big-btn' + (finale ? ' red' : ''), type: 'button',
-      text: finale ? t('Ура!', 'Hooray!') : t('Дальше', 'Next'), onclick: close });
+      text: finale ? t('Ура!', 'Hooray!', 'Hurraa!') : t('Дальше', 'Next', 'Jatka'), onclick: close });
     var overlay = el('div', { class: 'overlay' + (finale ? ' finale' : ''), role: 'dialog', 'aria-modal': 'true' }, [
       el('div', { class: 'panel' }, finale ? [
         el('img', { class: 'pop-img', src: 'popper.jpg?v=' + (window.__assetVersion || ''), alt: '' }),
-        el('h2', { text: t('Все задания решены!', 'All tasks solved!') }),
-        el('p', { class: 'hint-text', text: r.prize || t('Спроси маму или папу!', 'Ask Mum or Dad!') }),
+        el('h2', { text: t('Все задания решены!', 'All tasks solved!', 'Kaikki tehtävät on ratkaistu!') }),
+        el('p', { class: 'hint-text', text: r.prize || t('Спроси маму или папу!', 'Ask Mum or Dad!', 'Kysykää äidiltä tai isältä!') }),
         btn
       ] : [
         el('img', { class: 'pop-img', src: 'popper.jpg?v=' + (window.__assetVersion || ''), alt: '' }),
-        el('h2', { text: pick(PRAISE) }),
+        el('h2', { text: pick(FI ? PRAISE_FI : PRAISE) }),
         r.hint ? el('p', { class: 'hint-text', text: r.hint }) : null,
         btn
       ])

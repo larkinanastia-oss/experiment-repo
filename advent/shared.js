@@ -177,7 +177,7 @@
       });
       return Promise.all(tasksP).then(function (tasks) {
         // Only the first task's text is stored openly: nothing unlocks it.
-        return { day: day.day, unlockDate: day.unlockDate, firstTask: ((day.tasks[0] || {}).text || '').trim(), tasks: tasks };
+        return { day: day.day, unlockDate: day.unlockDate, lang: day.lang === 'fi' ? 'fi' : undefined, greeting: day.greeting || undefined, firstTask: ((day.tasks[0] || {}).text || '').trim(), tasks: tasks };
       });
     });
 
